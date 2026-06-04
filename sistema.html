@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema 0404</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+
+    background:#050505;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+
+    min-height:100vh;
+    box-sizing:border-box;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.matrix{
+    position:fixed;
+    inset:0;
+    opacity:.05;
+    pointer-events:none;
+}
+
+.terminal{
+    width:900px;
+    max-width:90vw;
+    min-height:450px;
+
+    padding:35px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:#0b0b0b;
+
+    border:1px solid #00ff88;
+    border-radius:20px;
+
+    box-shadow:
+        0 0 20px #00ff88,
+        0 0 80px rgba(0,255,136,.15);
+}
+
+.line{
+    white-space:pre-wrap;
+    margin:8px 0;
+}
+
+.cursor{
+    display:inline-block;
+    width:10px;
+    background:#00ff88;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.progress{
+    margin-top:20px;
+    width:100%;
+    height:30px;
+    border:1px solid #00ff88;
+    border-radius:10px;
+    overflow:hidden;
+
+    opacity:0;
+    transition:.5s;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#00ff88;
+    box-shadow:0 0 20px #00ff88;
+    transition:4s linear;
+}
+
+.title{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:25px;
+    color:#00ff88;
+}
+.row{
+    display:flex;
+    margin:12px 0;
+}
+
+.label{
+    width:220px;
+    font-weight:bold;
+    color:#00ff88;
+}
+
+.label::after{
+    content: ":";
+}
+
+.value{
+    color:white;
+}
+
+.back{
+    margin-top:30px;
+    text-align:center;
+}
+
+.back a{
+    color:#00ff88;
+    text-decoration:none;
+}
+
+#matrix{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#ece9d8;
+    width:400px;
+    border:2px solid #0054e3;
+    border-radius:8px;
+    overflow:hidden;
+    display:none;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+.popup-header{
+    background:linear-gradient(#2b71ff,#0054e3);
+    color:white;
+    padding:8px;
+    font-family:Arial;
+    font-weight:bold;
+}
+
+.popup-body{
+    padding:20px;
+    color:black;
+    font-family:Arial;
+}
+
+.popup button{
+    margin-top:15px;
+    padding:6px 20px;
+}
+#output{
+    margin-top:10px;
+    min-height:280px;
+    width:100%;
+}
+
+
+</style>
+</head>
+<body>
+<audio id="typing">
+<source src="typing.mp3" type="audio/mpeg">
+</audio>
+<canvas id="matrix"></canvas>
+<div class="terminal">
+
+    <div class="title">
+        SISTEMA 0404
+    </div>
+
+    <div id="output"></div>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+</div>
+<script>
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const chars =
+"01♡♥∞0404HUGOANDREA";
+
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x=0;x<columns;x++){
+    drops[x]=1;
+}
+
+function draw(){
+
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ff88";
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+
+        const text=
+        chars[Math.floor(Math.random()*chars.length)];
+
+        ctx.fillText(
+            text,
+            i*fontSize,
+            drops[i]*fontSize
+        );
+
+        if(
+            drops[i]*fontSize > canvas.height &&
+            Math.random()>0.975
+        ){
+            drops[i]=0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,35);
+
+</script>
+<script>
+
+const output = document.getElementById("output");
+
+const datos = [
+    ["PROYECTO", "0404"],
+    ["ESTADO", "FUNCIONANDO ❤️"],
+    ["USUARIO", "Andrea"],
+    ["DESARROLLADOR", "Hugo"],
+    ["FECHA DE CREACIÓN", "04/04/2026"],
+    ["RELACIÓN", "FUNCIONANDO"],
+    ["DISTANCIA", "TEMPORAL"],
+    ["NIVEL DE AMOR", "∞"],
+    ["FUTURO", "CARGANDO..."]
+];
+
+let fila = 0;
+
+function escribirFila(){
+
+    if(fila >= datos.length){
+
+        iniciarCarga();
+
+        return;
+    }
+
+    const row = document.createElement("div");
+    row.className = "row";
+
+    row.innerHTML = `
+        <span class="label">${datos[fila][0]}</span>
+        <span class="value"></span>
+    `;
+
+    output.appendChild(row);
+
+    const valor = row.querySelector(".value");
+
+    let letra = 0;
+    const texto = datos[fila][1];
+
+    function escribirTexto(){
+
+        if(letra < texto.length){
+
+            valor.textContent += texto.charAt(letra);
+
+            letra++;
+
+            setTimeout(escribirTexto,40);
+
+        }else{
+
+            fila++;
+
+            setTimeout(escribirFila,200);
+        }
+    }
+
+    escribirTexto();
+}
+function iniciarCarga(){
+
+    const progress =
+    document.querySelector(".progress");
+
+    progress.style.opacity = "1";
+
+    const bar =
+    document.getElementById("bar");
+
+    setTimeout(()=>{
+
+        bar.style.width = "100%";
+
+    },100);
+}
+document
+.getElementById("bar")
+.addEventListener("transitionend",()=>{
+
+    document.getElementById("popup")
+    .style.display = "block";
+
+});
+escribirFila();
+
+</script>
+<div class="popup" id="popup">
+    <div class="popup-header">
+        Sistema 0404.exe
+    </div>
+
+    <div class="popup-body">
+        Acceso concedido
+
+        <br><br>
+
+        Estado de la relación:
+        FUNCIONANDO CORRECTAMENTE
+
+        <br><br>
+
+        <button onclick="continuar()">Aceptar</button>
+    </div>
+</div>
+
+<script>
+function continuar(){
+
+    document.body.style.transition = "1s";
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+
+        window.location.href = "carta2.html";
+
+    }, 1000);
+
+}
+</script>
+
+
+</body>
+</html>

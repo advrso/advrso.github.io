@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04/04</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+.mouse-heart{
+    position:fixed;
+    pointer-events:none;
+    font-size:22px;
+    z-index:9999;
+    animation:mouseHeart 1s ease-out forwards;
+}
+
+@keyframes mouseHeart{
+    0%{
+        transform:translate(-50%,-50%) scale(0.5);
+        opacity:1;
+    }
+    100%{
+        transform:translate(-50%,-120px) scale(1.5);
+        opacity:0;
+    }
+}
+
+@keyframes titleFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes heartbeat{
+    0%,100%{
+        transform:scale(1);
+    }
+    25%{
+        transform:scale(1.08);
+    }
+    50%{
+        transform:scale(1);
+    }
+    75%{
+        transform:scale(1.08);
+    }
+}
+
+    #hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+
+.heart{
+    position:absolute;
+    color:#ff4f9a;
+    opacity:0.6;
+    filter:drop-shadow(0 0 6px rgba(255,79,154,.6));
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px) scale(1.3);
+        opacity:0;
+    }
+}
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:linear-gradient(
+        135deg,
+        #ffb6d9,
+        #ffcce5,
+        #ffe6f2
+    );
+    color:#4a1430;
+    padding:50px 25px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,.32);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    padding:50px;
+    border-radius:30px;
+
+    margin-bottom:35px;
+
+    border:1px solid rgba(255,255,255,.4);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.12),
+        inset 0 1px 1px rgba(255,255,255,.4);
+}
+
+.section-title{
+    text-align:center;
+
+    font-family:'Dancing Script', cursive;
+
+    font-size:4.5rem;
+
+    font-weight:700;
+
+    color:#c2185b;
+
+    margin-bottom:35px;
+
+    text-shadow:
+        0 2px 0 #fff,
+        0 0 15px rgba(255,105,180,.4),
+        0 0 30px rgba(255,105,180,.2);
+
+    animation:titleFloat 3s ease-in-out infinite;
+}
+
+.counter{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    text-align:center;
+}
+
+.counter-box{
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+.counter-box span{
+    display:block;
+    font-size:2.3rem;
+    font-weight:700;
+    color:#c2185b;
+}
+
+.letter{
+    font-family:'Cormorant Garamond', serif;
+
+    font-size:1.9rem;
+
+    line-height:1.9;
+
+    color:#5a1a38;
+
+    max-width:700px;
+
+    margin:auto;
+
+    text-align:left;
+
+    font-weight:500;
+
+    letter-spacing:.3px;
+}
+
+.letter .greeting{
+    font-size:1.8rem;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.letter .paragraph{
+    margin-bottom:22px;
+    text-align:justify;
+}
+
+.letter .signature{
+    margin-bottom:22px;
+    margin-top:50px;
+    text-align:right;
+    font-size:1.9rem;
+    font: oblique bold 70% cursive;
+
+
+    color:#000000;
+}
+.song-title{
+    text-align:center;
+
+    font-family:'Dancing Script', cursive;
+
+    font-size:5rem;
+
+    color:#382f52;
+    margin-top:15px;
+    margin-bottom:25px;
+
+    text-shadow:
+        0 2px 8px rgba(255,255,255,.8),
+        0 0 20px rgba(255,105,180,.35);
+
+    animation:heartbeat 2s ease-in-out infinite;
+}
+.letter strong{
+    color:#c2185b;
+}
+
+.glow{
+    position:fixed;
+    width:200px;
+    height:200px;
+
+    border-radius:50%;
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.45) 0%,
+            rgba(255,182,217,.25) 30%,
+            rgba(255,105,180,.12) 55%,
+            transparent 75%
+        );
+
+    filter:blur(25px);
+
+    transform:translate(-50%,-50%);
+
+    z-index:1;
+
+    transition:
+        left .08s linear,
+        top .08s linear;
+}
+
+
+iframe{
+    width:100%;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+    <div class="glow"></div>
+ <audio id="bgMusic" loop>
+    <source src="Loving Machine.mp3" type="audio/mpeg">
+</audio>  
+<div id="hearts"></div>
+
+<div class="container">
+
+    
+
+    <!-- CARTA -->
+    <div class="card">
+        <h2 class="section-title">Felices 2 mesesitos !!!</h2>
+
+        <div class="letter">
+
+<div class="greeting" style="text-align:center;color:#c2185b;">        
+    ✦ ──────────────♡────────────── ✦
+    </div>
+
+    <div class="paragraph">
+        Hoy celebramos dos meses juntos, mami y aunque para muchos pueda parecer poco tiempo,
+        para mí han sido sesenta preciosos días llenos de recuerdos y momentos que guardaré
+        siempre en mi corazón.
+    </div>
+
+    <div class="paragraph">
+        Gracias por cada conversación, por cada sonrisa que me regalas, por tu paciencia,
+        por tu cariño y por la manera tan especial en la q haces que mis días sean mejores siempre.
+        Incluso en la distancia, logras estar siempre en mi corazón y en cada pensamiento.
+    </div>
+
+    <div class="paragraph">
+        Te extraño cuando no estás, te pienso cuando despierto y antes de dormir,
+        y te admiro por la persona maravillosa que eres. Cada día q pasa encuentro
+        nuevas razones para sentirme afortunado de compartir mi tiempo contigo mami.
+    </div>
+
+    <div class="paragraph">
+        Espero que este pequeño detalle te recuerde cuánto significas para mí y cuánto
+        valoro cada instante que hemos pasado juntos.
+
+        Te amo como no tienes idea mi nena preciosa.
+    </div>
+<div class="greeting" style="text-align:center;color:#c2185b;">        
+    <div class="signature">
+    Con mucho cariño y amor, Hugo.<br><br>
+</div>
+    ✦ ──────────────♡────────────── ✦
+    </div>
+
+    
+
+</div>
+
+    <!-- CANCION -->
+    <div class="card">
+    <h2 class="song-title">
+                       ⋆.˚✮🎧✮˚.⋆
+    </h2>
+        <iframe
+            src="https://open.spotify.com/embed/track/5sWxjNIEShZQHxAOjhzA9n"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <p style="text-align:center;margin-top:15px;">
+            esta canción siempre me recordará a ti u.u❤️
+        </p>
+    </div>
+    <!-- TIEMPO JUNTOS -->
+    <div class="card">
+        <h2 class="section-title">Tiempito juntos (˶˃ ᵕ ˂˶) </h2>
+
+        <div class="counter">
+            <div class="counter-box">
+                <span id="days">0</span>
+                Días
+            </div>
+            <div class="counter-box">
+                <span id="hours">0</span>
+                Horas
+            </div>
+            <div class="counter-box">
+                <span id="minutes">0</span>
+                Minutos
+            </div>
+            <div class="counter-box">
+                <span id="seconds">0</span>
+                Segundos
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const startDate = new Date("2026-04-04T00:00:00");
+
+function updateCounter(){
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+</script>
+<script>
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+}
+
+setInterval(createHeart, 80);
+</script>
+
+
+<script>
+const music = document.getElementById("bgMusic");
+
+window.addEventListener("load", async () => {
+
+    const savedTime = localStorage.getItem("musicTime");
+
+    if(savedTime){
+        music.currentTime = parseFloat(savedTime);
+    }
+
+    music.volume = 0.3;
+
+    try{
+        await music.play();
+    }catch(e){}
+});
+
+setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+}, 500);
+</script>
+
+
+<script>
+let lastTime = 0;
+
+document.addEventListener("mousemove", (e) => {
+
+    const now = Date.now();
+
+    if(now - lastTime < 60) return;
+
+    lastTime = now;
+
+    const heart = document.createElement("div");
+
+    heart.className = "mouse-heart";
+    heart.innerHTML = ["💖","💕","💗","💞"][Math.floor(Math.random()*4)];
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+});
+</script>
+<script>
+const glow = document.querySelector(".glow");
+
+document.addEventListener("mousemove",(e)=>{
+
+    glow.style.left = e.clientX + "px";
+    glow.style.top  = e.clientY + "px";
+
+});
+</script>
+
+</body>
+</html>
